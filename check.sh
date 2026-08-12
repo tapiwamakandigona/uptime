@@ -22,7 +22,7 @@ check() {
 
 check "LedgerFarm"  "https://ledgerfarm.tapiwa.me" "LedgerFarm"
 check "StubCheck"   "https://stubcheck.tapiwa.me"  "StubCheck"
-check "SheetRescue" "https://rescue.tapiwa.me"     "SheetRescue"
+check "SheetRescue" "https://rescue.tapiwa.me"     "terrifying spreadsheet"
 # lead API health (OPTIONS should not 5xx; endpoint is CORS-open POST)
 api_code=$(curl -s -o /dev/null --max-time 30 -w "%{http_code}" -X OPTIONS "https://outgoing-aardvark-849.convex.site/lead")
 if [ "${api_code:0:1}" = "5" ] || [ "$api_code" = "000" ]; then
