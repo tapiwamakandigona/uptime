@@ -20,9 +20,15 @@ check() {
   fi
 }
 
-check "LedgerFarm"  "https://ledgerfarm.tapiwa.me" "LedgerFarm"
-check "StubCheck"   "https://stubcheck.tapiwa.me"  "StubCheck"
-check "SheetRescue" "https://rescue.tapiwa.me"     "terrifying spreadsheet"
+# Revenue/traffic sites first: zesa.tapiwa.me carries ~90% of Search clicks (Search Console, 28 d to 2026-12-18).
+check "VoltZW"         "https://zesa.tapiwa.me"                        "ZESA"
+check "VoltZW token"   "https://zesa.tapiwa.me/retrieve-zesa-token/"   "token"
+check "Portfolio"      "https://tapiwa.me"                             "Tapiwa Makandigona"
+check "Emberdelve"     "https://tapiwa.me/emberdelve/"                 "Emberdelve"
+check "FPS hub"        "https://fps.tapiwa.me"                         "FPS ARENA"
+check "FPS V5"         "https://fps.tapiwa.me/v5/"                     "FPS"
+check "LedgerFarm"     "https://ledgerfarm.tapiwa.me"                  "LedgerFarm"
+# Retired 2026-12-18: StubCheck and SheetRescue return 404 (sites taken down), so they kept the monitor red.
 # lead API health (OPTIONS should not 5xx; endpoint is CORS-open POST)
 api_code=$(curl -s -o /dev/null --max-time 30 -w "%{http_code}" -X OPTIONS "https://outgoing-aardvark-849.convex.site/lead")
 if [ "${api_code:0:1}" = "5" ] || [ "$api_code" = "000" ]; then
