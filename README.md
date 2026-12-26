@@ -1,18 +1,20 @@
-# uptime
+# Uptime
 
-Free uptime monitoring for the tapiwa.me product sites, running on GitHub Actions
-(public repo = unlimited free minutes).
+GitHub Actions requests a check every 15 minutes. Actual scheduling can be delayed.
+Run `bash check.sh` locally. Run `node incident.test.cjs` to test incident handling.
 
-Every 15 minutes it checks:
+The checks require HTTP 200 and a content marker on VoltZW, its token retrieval
+page, the portfolio, Emberdelve, FPS hub, FPS V5 and LedgerFarm. The Convex
+lead endpoint receives an OPTIONS request only. Transport errors and 5xx
+responses fail that probe. This does not test delivery of a lead.
 
-| Site | Check |
-|---|---|
-| [ledgerfarm.tapiwa.me](https://ledgerfarm.tapiwa.me) | HTTP 200 + content marker |
-| [stubcheck.tapiwa.me](https://stubcheck.tapiwa.me) | HTTP 200 + content marker |
-| [rescue.tapiwa.me](https://rescue.tapiwa.me) | HTTP 200 + content marker |
-| Lead API (Convex) | endpoint not 5xx |
+Transient network and server errors get up to two retries. The script exits
+nonzero for any failed probe. The workflow tracks the current failure list
+in one bot-owned incident, updating it when failures change and closing it
+only after all probes pass. Unchanged failures do not generate comments.
 
-On failure it opens (or comments on) an issue labeled `incident`; on recovery it
-closes it automatically. No secrets are used — only the built-in Actions token.
-
-![uptime](https://github.com/tapiwamakandigona/uptime/actions/workflows/uptime.yml/badge.svg)
+The ongoing [incident #8](https://github.com/tapiwamakandigona/uptime/issues/8)
+has one exception. When all seven sites pass and the only failure is the same
+Lead API HTTP 500 already recorded in #8, the workflow emits a warning and
+a job summary. The incident stays open. A green workflow during this incident
+does not imply API recovery. New incidents and changes fail the workflow.
