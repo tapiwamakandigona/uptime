@@ -29,7 +29,7 @@ check "VoltZW"         "https://zesa.tapiwa.me"                        "ZESA"
 check "VoltZW token"   "https://zesa.tapiwa.me/retrieve-zesa-token/"   "token"
 check "Portfolio"      "https://tapiwa.me"                             "Tapiwa Makandigona"
 check "Emberdelve"     "https://tapiwa.me/emberdelve/"                 "Emberdelve"
-check "FPS hub"        "https://fps.tapiwa.me"                         "FPS ARENA"
+check "FPS hub"        "https://fps.tapiwa.me"                         "FPS Arena"
 check "FPS V5"         "https://fps.tapiwa.me/v5/"                     "FPS"
 check "LedgerFarm"     "https://ledgerfarm.tapiwa.me"                  "LedgerFarm"
 # Retired 2026-12-18: StubCheck and SheetRescue return 404 (sites taken down), so they kept the monitor red.
